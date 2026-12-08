@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Million Trader | Global Trade &amp; Logistics Brokerage</title>
+<meta name="description" content="Million Trader connects verified global suppliers with international procurement mandates. Browse active mandates, verify your company, and submit proposals through our secure supplier portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { 950:'#060d1f', 900:'#0a1630', 800:'#0f2147', 700:'#16305f', 600:'#1e4079', 500:'#2a559c' },
+          gold: { 200:'#f3e3b8', 300:'#e8cf8e', 400:'#d9b866', 500:'#c9a24b', 600:'#a9843a', 700:'#86672b' }
+        },
+        fontFamily: {
+          sans: ['Inter','system-ui','sans-serif'],
+          display: ['"Playfair Display"','Georgia','serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#0a1630;background:#fff}
+  .font-display{font-family:'Playfair Display',Georgia,serif}
+  .page{display:none}
+  .page.active{display:block;animation:pageIn .45s ease both}
+  @keyframes pageIn{from{opacity:0}to{opacity:1}}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
+  .kenburns{animation:kenburns 28s ease-in-out infinite alternate}
+  @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .card-in{animation:cardIn .45s ease both}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spinner{width:18px;height:18px;border:2.5px solid rgba(10,22,48,.25);border-top-color:#0a1630;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}50%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulseDot 2s infinite}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .gold-text{background:linear-gradient(120deg,#f3e3b8,#d9b866 45%,#c9a24b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c9a24b}
+  .eyebrow::before{content:"";width:28px;height:1px;background:#c9a24b}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-weight:600;border-radius:.75rem;padding:.9rem 1.6rem;font-size:.95rem;line-height:1.2;transition:all .25s ease;cursor:pointer;text-align:center}
+  .btn-gold{background:linear-gradient(135deg,#e8cf8e,#c9a24b 55%,#a9843a);color:#0a1630;box-shadow:0 12px 30px -12px rgba(201,162,75,.7)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 38px -12px rgba(201,162,75,.85);filter:brightness(1.06)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.05);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{border-color:#d9b866;color:#e8cf8e}
+  .btn-navy{background:#0f2147;color:#fff}
+  .btn-navy:hover{background:#16305f;transform:translateY(-2px)}
+  .btn-light{border:1px solid #cbd5e1;color:#0f2147;background:#fff}
+  .btn-light:hover{border-color:#0f2147}
+  .btn-sm{padding:.65rem 1.05rem;font-size:.85rem;border-radius:.65rem}
+  .btn:disabled{opacity:.65;cursor:not-allowed;transform:none!important}
+  .btn:focus-visible,.nav-link:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #d9b866;outline-offset:3px}
+
+  .nav-link{position:relative;padding:.5rem .9rem;font-size:.9rem;font-weight:500;color:#cbd5e1;transition:color .2s;cursor:pointer}
+  .nav-link:hover{color:#fff}
+  .nav-link.active{color:#e8cf8e}
+  .nav-link.active::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:0;height:2px;background:#c9a24b;border-radius:2px}
+  #siteHeader{background:linear-gradient(to bottom,rgba(6,13,31,.85),rgba(6,13,31,0))}
+  #siteHeader.solid{background:rgba(6,13,31,.96);box-shadow:0 10px 30px -15px rgba(0,0,0,.6);backdrop-filter:blur(10px)}
+
+  .label{display:block;font-size:.8rem;font-weight:600;color:#334155;margin-bottom:.4rem}
+  .field{width:100%;border:1px solid #cbd5e1;border-radius:.7rem;padding:.8rem 1rem;font-size:1rem;background:#fff;color:#0a1630;transition:border-color .2s,box-shadow .2s}
+  .field::placeholder{color:#94a3b8}
+  .field:focus{outline:none;border-color:#c9a24b;box-shadow:0 0 0 4px rgba(201,162,75,.18)}
+  .field.invalid{border-color:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.1)}
+  .err{color:#b91c1c;font-size:.78rem;margin-top:.35rem}
+  .chip{display:inline-flex;align-items:center;padding:.4rem .9rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid #cbd5e1;color:#475569;background:#fff;cursor:pointer;transition:all .2s;white-space:nowrap}
+  .chip:hover{border-color:#0f2147;color:#0f2147}
+  .chip.on{background:#0f2147;border-color:#0f2147;color:#e8cf8e}
+  .tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:.4rem;background:#f1f5f9;color:#16305f}
+  .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px)}
+  .step{display:none}
+  .step.active{display:block;animation:cardIn .4s ease both}
+  .method{border:1.5px solid #cbd5e1;border-radius:.8rem;padding:.9rem 1rem;display:flex;align-items:center;gap:.7rem;font-weight:600;font-size:.9rem;color:#334155;cursor:pointer;transition:all .2s;background:#fff;width:100%}
+  .method.on{border-color:#c9a24b;background:#fdf9ee;color:#0a1630;box-shadow:0 0 0 4px rgba(201,162,75,.14)}
+  .drop{border:2px dashed #cbd5e1;border-radius:1rem;transition:all .2s;background:#f8fafc}
+  .drop.over,.drop:hover{border-color:#c9a24b;background:#fdf9ee}
+  .legal h4{font-weight:700;color:#0a1630;margin-top:1.1rem;margin-bottom:.3rem;font-size:.92rem}
+  .legal h4:first-child{margin-top:0}
+  .legal p{font-size:.88rem;line-height:1.65;color:#475569}
+  details summary{list-style:none;cursor:pointer}
+  details summary::-webkit-details-marker{display:none}
+  details[open] .faq-plus{transform:rotate(45deg)}
+  .faq-plus{transition:transform .25s}
+  .check{width:1.15rem;height:1.15rem;accent-color:#a9843a;flex-shrink:0;margin-top:.15rem;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header id="siteHeader" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 h-[72px] flex items-center justify-between">
+    <a href="#" data-go="home" class="flex items-center gap-3" aria-label="Million Trader home">
+      <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="#c9a24b" stroke-width="1.5"/>
+        <path d="M1.5 20h37M20 1.500c5.500 5.200 8.300 11.400 8.300 18.500S25.500 33.300 20 38.500c-5.500-5.200-8.300-11.400-8.300-18.500S14.500 6.700 20 1.500z" stroke="#c9a24b" stroke-width="1.2"/>
+        <path d="M6 11c8.500 4 19.500 4 28 0M6 29c8.500-4 19.500-4 28 0" stroke="#c9a24b" stroke-width="1" opacity=".6"/>
+      </svg>
+      <span class="leading-tight">
+        <span class="block font-display text-white text-lg font-semibold tracking-wide">Million Trader</span>
+        <span class="block text-[10px] tracking-[.24em] uppercase text-gold-400">Global Trade Brokerage</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center" aria-label="Primary">
+      <a href="#" class="nav-link" data-nav data-go="home">Home</a>
+      <a href="#" class="nav-link" data-nav data-go="mandates">Active Mandates</a>
+      <a href="#" class="nav-link" data-nav data-go="portal">Supplier Portal</a>
+      <a href="#" class="nav-link" data-nav data-go="about">About &amp; Legal</a>
+      <a href="#" class="nav-link" data-nav data-go="contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#" data-go="portal" class="btn btn-gold btn-sm hidden sm:inline-flex"><i data-icon="lock" class="w-4 h-4"></i>Secure Portal</a>
+      <button id="menuBtn" class="lg:hidden w-11 h-11 rounded-lg border border-white/20 text-white flex items-center justify-center" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="menuIcon" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden bg-navy-950 border-t border-white/10 px-5 pb-6 pt-2">
+    <a href="#" class="block py-3 text-slate-200 font-medium border-b border-white/5" data-go="home">Home</a>
+    <a href="#" class="block py-3 text-slate-200 font-medium border-b border-white/5" data-go="mandates">Active Mandates</a>
+    <a href="#" class="block py-3 text-slate-200 font-medium border-b border-white/5" data-go="portal">Supplier Portal</a>
+    <a href="#" class="block py-3 text-slate-200 font-medium border-b border-white/5" data-go="about">About &amp; Legal</a>
+    <a href="#" class="block py-3 text-slate-200 font-medium" data-go="contact">Contact</a>
+    <a href="#" data-go="portal" class="btn btn-gold w-full mt-4"><i data-icon="lock" class="w-4 h-4"></i>Enter Secure Portal</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ HOME ============================ -->
+<section data-page="home" class="page active">
+
+  <!-- Hero -->
+  <div class="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700">
+    <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=70" alt="" class="kenburns absolute inset-0 w-full h-full object-cover opacity-45" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-900/30"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-navy-950 to-transparent"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-32 pb-20 w-full grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+        <span class="eyebrow">Cross-Border Trade Facilitation</span>
+        <h1 class="font-display text-white text-4xl sm:text-5xl lg:text-6xl xl:text-[4.2rem] font-semibold leading-[1.08] mt-6">
+          Connecting Global Supply with <span class="gold-text">International Demand.</span>
+        </h1>
+        <p class="mt-6 text-lg text-slate-300 max-w-xl leading-relaxed">
+          We facilitate cross-border trade by matching verified suppliers with live procurement mandates, from fleet and heavy equipment to bulk commodities, under a single compliant, NCNDA-protected framework.
+        </p>
+        <div class="mt-9 flex flex-col sm:flex-row gap-4">
+          <a href="#" data-go="mandates" class="btn btn-gold text-base">View Active Mandates <i data-icon="arrow" class="w-4 h-4"></i></a>
+          <a href="#" data-go="portal" class="btn btn-ghost text-base">Become a Verified Supplier</a>
+        </div>
+        <ul class="mt-12 grid sm:grid-cols-3 gap-4 max-w-2xl text-sm text-slate-300">
+          <li class="flex items-center gap-2.5"><i data-icon="shield" class="w-5 h-5 text-gold-400 shrink-0"></i>KYC / AML screened network</li>
+          <li class="flex items-center gap-2.5"><i data-icon="doc" class="w-5 h-5 text-gold-400 shrink-0"></i>NCNDA-protected introductions</li>
+          <li class="flex items-center gap-2.5"><i data-icon="clock" class="w-5 h-5 text-gold-400 shrink-0"></i>48-hour compliance review</li>
+        </ul>
+      </div>
+
+      <!-- Mandate board preview -->
+      <div class="lg:col-span-5 hidden lg:block">
+        <div class="glass rounded-2xl p-6 shadow-2xl">
+          <div class="flex items-center justify-between">
+            <p class="text-white font-semibold">Mandate Board</p>
+            <span class="flex items-center gap-2 text-xs text-emerald-300 font-medium"><span class="live-dot"></span>Open for proposals</span>
+          </div>
+          <div id="heroBoard" class="mt-5 space-y-3"></div>
+          <a href="#" data-go="mandates" class="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-gold-300 hover:text-gold-200">See all mandates <i data-icon="arrow" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key facts band -->
+  <div class="bg-navy-950 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="reveal"><p class="font-display text-3xl lg:text-4xl gold-text font-semibold">4 Steps</p><p class="text-slate-400 text-sm mt-1">From mandate to execution</p></div>
+      <div class="reveal"><p class="font-display text-3xl lg:text-4xl gold-text font-semibold">48 Hours</p><p class="text-slate-400 text-sm mt-1">Compliance review response</p></div>
+      <div class="reveal"><p class="font-display text-3xl lg:text-4xl gold-text font-semibold">One Fee</p><p class="text-slate-400 text-sm mt-1">$150 one-time due diligence</p></div>
+      <div class="reveal"><p class="font-display text-3xl lg:text-4xl gold-text font-semibold">One NCNDA</p><p class="text-slate-400 text-sm mt-1">Covering every introduction</p></div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <div class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="font-display text-3xl lg:text-[2.6rem] font-semibold text-navy-900 mt-4 leading-tight">A single point of access to cross-border procurement.</h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">Buyers bring us mandates. Suppliers bring capacity. We manage verification, introductions, and deal structure in between, so both sides transact with confidence.</p>
+      </div>
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <div class="reveal group rounded-2xl border border-slate-200 p-8 hover:border-gold-400 hover:shadow-xl transition duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center"><i data-icon="globe" class="w-6 h-6"></i></div>
+          <h3 class="mt-6 text-xl font-semibold text-navy-900">Mandate Sourcing</h3>
+          <p class="mt-3 text-slate-600 text-sm leading-relaxed">We originate and structure procurement requirements from buyers across emerging and island markets, then publish them to our supplier network as clear, actionable mandates.</p>
+        </div>
+        <div class="reveal group rounded-2xl border border-slate-200 p-8 hover:border-gold-400 hover:shadow-xl transition duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center"><i data-icon="shield" class="w-6 h-6"></i></div>
+          <h3 class="mt-6 text-xl font-semibold text-navy-900">Supplier Verification</h3>
+          <p class="mt-3 text-slate-600 text-sm leading-relaxed">Every supplier completes third-party KYC/AML screening and capacity verification before being introduced to a buyer. Network integrity protects everyone at the table.</p>
+        </div>
+        <div class="reveal group rounded-2xl border border-slate-200 p-8 hover:border-gold-400 hover:shadow-xl transition duration-300">
+          <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center"><i data-icon="network" class="w-6 h-6"></i></div>
+          <h3 class="mt-6 text-xl font-semibold text-navy-900">Deal Facilitation</h3>
+          <p class="mt-3 text-slate-600 text-sm leading-relaxed">We coordinate proposals, introductions, and documentation between counterparties through to contract. The buyer and supplier contract directly and we facilitate.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works -->
+  <div class="bg-slate-50 py-20 lg:py-28 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="eyebrow">How It Works</span>
+        <h2 class="font-display text-3xl lg:text-[2.6rem] font-semibold text-navy-900 mt-4 leading-tight">Four steps from opportunity to execution.</h2>
+      </div>
+      <div class="relative mt-16">
+        <div class="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-gold-500/20 via-gold-500 to-gold-500/20"></div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <li class="reveal relative text-center">
+            <div class="relative mx-auto w-16 h-16 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center ring-8 ring-slate-50 shadow-lg"><i data-icon="search" class="w-7 h-7"></i></div>
+            <p class="mt-5 text-xs font-bold tracking-[.2em] text-gold-600">STEP 01</p>
+            <h3 class="mt-2 text-lg font-semibold text-navy-900">Browse Mandates</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed px-2">Review current procurement opportunities by route, category, and estimated contract value.</p>
+          </li>
+          <li class="reveal relative text-center">
+            <div class="relative mx-auto w-16 h-16 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center ring-8 ring-slate-50 shadow-lg"><i data-icon="shield" class="w-7 h-7"></i></div>
+            <p class="mt-5 text-xs font-bold tracking-[.2em] text-gold-600">STEP 02</p>
+            <h3 class="mt-2 text-lg font-semibold text-navy-900">Verify Network Access</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed px-2">Register your company, upload capacity documents, and complete KYC/AML due diligence.</p>
+          </li>
+          <li class="reveal relative text-center">
+            <div class="relative mx-auto w-16 h-16 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center ring-8 ring-slate-50 shadow-lg"><i data-icon="doc" class="w-7 h-7"></i></div>
+            <p class="mt-5 text-xs font-bold tracking-[.2em] text-gold-600">STEP 03</p>
+            <h3 class="mt-2 text-lg font-semibold text-navy-900">Submit Proposal</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed px-2">Once verified, receive the full mandate brief and submit your commercial proposal.</p>
+          </li>
+          <li class="reveal relative text-center">
+            <div class="relative mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-navy-900 flex items-center justify-center ring-8 ring-slate-50 shadow-lg"><i data-icon="check" class="w-7 h-7"></i></div>
+            <p class="mt-5 text-xs font-bold tracking-[.2em] text-gold-600">STEP 04</p>
+            <h3 class="mt-2 text-lg font-semibold text-navy-900">Deal Execution</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed px-2">We introduce the counterparties and coordinate contracting, logistics, and delivery milestones.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="text-center mt-14 reveal">
+        <a href="#" data-go="portal" class="btn btn-navy">Start Verification <i data-icon="arrow" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured mandates -->
+  <div class="bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+        <div class="max-w-xl">
+          <span class="eyebrow">Featured Mandates</span>
+          <h2 class="font-display text-3xl lg:text-[2.6rem] font-semibold text-navy-900 mt-4 leading-tight">Current procurement opportunities.</h2>
+        </div>
+        <a href="#" data-go="mandates" class="btn btn-light btn-sm self-start md:self-auto">View all mandates <i data-icon="arrow" class="w-4 h-4"></i></a>
+      </div>
+      <div id="featuredGrid" class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </div>
+
+  <!-- Model section -->
+  <div class="bg-navy-900 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2">
+      <div class="relative min-h-[320px] lg:min-h-[540px] bg-gradient-to-br from-navy-700 to-navy-950">
+        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=70" alt="Shipping containers stacked at an international port" class="absolute inset-0 w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent to-navy-900/90 hidden lg:block"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-900 to-transparent lg:hidden"></div>
+      </div>
+      <div class="px-5 lg:px-14 py-16 lg:py-24 reveal">
+        <span class="eyebrow">Our Model</span>
+        <h2 class="font-display text-3xl lg:text-[2.5rem] font-semibold text-white mt-4 leading-tight">We don't own the assets.<br><span class="gold-text">We own the access.</span></h2>
+        <p class="mt-5 text-slate-300 leading-relaxed">As a trade facilitator, our value lies in relationships, structure, and verification, not inventory. That keeps us neutral, and keeps your deal clean.</p>
+        <ul class="mt-8 space-y-4 text-slate-200 text-sm">
+          <li class="flex gap-3"><i data-icon="check" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i><span><strong class="text-white">Neutral intermediary.</strong> We never compete with our suppliers or buyers.</span></li>
+          <li class="flex gap-3"><i data-icon="check" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i><span><strong class="text-white">Transparent terms.</strong> One clearly disclosed verification fee. No hidden listing charges.</span></li>
+          <li class="flex gap-3"><i data-icon="check" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i><span><strong class="text-white">Protected introductions.</strong> Every engagement is governed by a mutual NCNDA.</span></li>
+        </ul>
+        <a href="#" data-go="about" class="btn btn-ghost mt-10">Read About Our Role <i data-icon="arrow" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="relative bg-navy-950 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1920&q=60" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20" loading="lazy" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/80 to-navy-950"></div>
+    <div class="relative max-w-4xl mx-auto px-5 lg:px-8 py-20 lg:py-24 text-center reveal">
+      <h2 class="font-display text-3xl lg:text-5xl font-semibold text-white leading-tight">Ready to supply into new markets?</h2>
+      <p class="mt-5 text-slate-300 max-w-2xl mx-auto">Complete your supplier profile in minutes. Our compliance team responds within 48 hours.</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#" data-go="mandates" class="btn btn-gold text-base">View Active Mandates</a>
+        <a href="#" data-go="contact" class="btn btn-ghost text-base">Talk to Our Desk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MANDATES ============================ -->
+<section data-page="mandates" class="page">
+  <div class="relative bg-gradient-to-br from-navy-950 to-navy-700 pt-36 pb-16 lg:pt-44 lg:pb-20 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=60" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-950/75 to-navy-950"></div>
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+      <span class="eyebrow">Active Mandates</span>
+      <h1 class="font-display text-white text-4xl lg:text-5xl font-semibold mt-5 max-w-3xl leading-tight">Current procurement opportunities</h1>
+      <p class="mt-5 text-slate-300 max-w-2xl leading-relaxed">Each mandate below represents a buyer requirement we have been engaged to source. Request access to receive the full brief once your company is verified.</p>
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-start gap-3 rounded-xl bg-white/5 border border-white/10 p-4 text-sm text-slate-200 max-w-4xl leading-relaxed">
+        <i data-icon="mail" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>
+        <span>For mandate-specific inquiries or buyer submissions, contact
+          <a href="mailto:mandates@milliontrader.com" class="text-gold-300 underline underline-offset-2 hover:text-gold-200">mandates@milliontrader.com</a>
+          or
+          <a href="mailto:procurement@milliontrader.com" class="text-gold-300 underline underline-offset-2 hover:text-gold-200">procurement@milliontrader.com</a>.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-slate-50 py-12 lg:py-16 min-h-[50vh]">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center gap-5 justify-between">
+        <div id="filterChips" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="group" aria-label="Filter mandates by category"></div>
+        <div class="relative w-full lg:w-72 shrink-0">
+          <i data-icon="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <label for="mandateSearch" class="sr-only">Search mandates</label>
+          <input id="mandateSearch" type="search" class="field !pl-10" placeholder="Search route or product…">
+        </div>
+      </div>
+      <p id="mandateCount" class="mt-6 text-sm text-slate-500" aria-live="polite"></p>
+      <div id="mandateGrid" class="mt-5 grid md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+      <div id="mandateEmpty" class="hidden text-center py-20">
+        <p class="text-lg font-semibold text-navy-900">No mandates match your search.</p>
+        <p class="text-slate-500 mt-2 text-sm">Try another category, or register as a supplier to be matched with future mandates.</p>
+        <button class="btn btn-navy btn-sm mt-6" id="clearFilters">Clear filters</button>
+      </div>
+      <p class="mt-10 text-xs text-slate-500 max-w-3xl leading-relaxed">Contract values are estimates provided for guidance only and are subject to buyer confirmation, final specification, and negotiated terms. Buyer identities and full specifications are disclosed to verified suppliers under NCNDA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SUPPLIER PORTAL ============================ -->
+<section data-page="portal" class="page">
+  <div class="relative bg-gradient-to-br from-navy-950 to-navy-700 pt-36 pb-14 lg:pt-44 lg:pb-16 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=60" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-950/80 to-navy-950"></div>
+    <div class="relative max-w-6xl mx-auto px-5 lg:px-8">
+      <span class="inline-flex items-center gap-2 text-xs font-semibold text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-full px-3 py-1.5"><i data-icon="lock" class="w-3.5 h-3.5"></i>Secure supplier session</span>
+      <h1 class="font-display text-white text-4xl lg:text-5xl font-semibold mt-5 leading-tight">Secure Supplier Portal</h1>
+      <p class="mt-4 text-slate-300 max-w-2xl leading-relaxed">Submit your company profile for verification and mandate matching. It takes around five minutes.</p>
+    </div>
+  </div>
+
+  <div class="bg-slate-50 py-10 lg:py-16">
+    <div id="portalTop" class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-[300px_1fr] gap-8 items-start scroll-mt-24">
+
+      <!-- Sidebar -->
+      <aside class="space-y-5 lg:sticky lg:top-24">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 lg:p-6 shadow-sm">
+          <p id="stepLabel" class="text-sm font-semibold text-navy-900" aria-live="polite"></p>
+          <div class="mt-3 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div id="stepBar" class="h-full bg-gradient-to-r from-gold-400 to-gold-600 rounded-full transition-all duration-500" style="width:25%"></div></div>
+          <ol id="stepper" class="mt-5 flex lg:flex-col justify-between gap-2 lg:gap-0"></ol>
+        </div>
+        <div id="selectedMandate" class="hidden bg-navy-900 rounded-2xl p-5 text-white">
+          <p class="text-[11px] uppercase tracking-[.18em] text-gold-400 font-bold">Requesting access to</p>
+          <p id="selMandateTitle" class="mt-2 font-semibold leading-snug"></p>
+          <p id="selMandateMeta" class="mt-1 text-sm text-slate-300"></p>
+        </div>
+        <div class="hidden lg:block bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-sm text-slate-600 space-y-3">
+          <p class="font-semibold text-navy-900">Your information is protected</p>
+          <p class="flex gap-2.5"><i data-icon="lock" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>Encrypted in transit (TLS)</p>
+          <p class="flex gap-2.5"><i data-icon="shield" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>Used solely for compliance review and mandate matching</p>
+          <p class="flex gap-2.5"><i data-icon="doc" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>Covered by mutual NCNDA</p>
+        </div>
+      </aside>
+
+      <!-- Form card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10">
+
+        <!-- STEP 1 -->
+        <form id="step1" class="step active" novalidate>
+          <h2 class="font-display text-2xl lg:text-3xl font-semibold text-navy-900">Company Details</h2>
+          <p class="mt-2 text-slate-600 text-sm">Tell us about the legal entity that will be supplying.</p>
+          <div class="mt-8 grid sm:grid-cols-2 gap-5">
+            <div class="fg sm:col-span-2">
+              <label class="label" for="companyName">Registered company name *</label>
+              <input id="companyName" class="field" type="text" autocomplete="organization" placeholder="e.g. Pacific Fleet Supplies Ltd" required>
+            </div>
+            <div class="fg">
+              <label class="label" for="country">Country of registration *</label>
+              <select id="country" class="field" required><option value="">Select country…</option></select>
+            </div>
+            <div class="fg">
+              <label class="label" for="regNumber">Company registration number *</label>
+              <input id="regNumber" class="field" type="text" placeholder="e.g. RC-204918" required>
+            </div>
+            <div class="fg">
+              <label class="label" for="contactName">Authorised contact name *</label>
+              <input id="contactName" class="field" type="text" autocomplete="name" placeholder="Full name" required>
+            </div>
+            <div class="fg">
+              <label class="label" for="email">Business email *</label>
+              <input id="email" class="field" type="email" autocomplete="email" placeholder="name@company.com" required>
+            </div>
+            <div class="fg sm:col-span-2">
+              <label class="label" for="mandateSelect">Mandate of interest</label>
+              <select id="mandateSelect" class="field"><option value="">General supplier registration (match me to future mandates)</option></select>
+            </div>
+          </div>
+          <div class="mt-9 flex justify-end">
+            <button type="submit" class="btn btn-gold w-full sm:w-auto">Continue to Verification <i data-icon="arrow" class="w-4 h-4"></i></button>
+          </div>
+        </form>
+
+        <!-- STEP 2 -->
+        <form id="step2" class="step" novalidate>
+          <h2 class="font-display text-2xl lg:text-3xl font-semibold text-navy-900">Asset &amp; Capacity Verification</h2>
+          <p class="mt-2 text-slate-600 text-sm">Upload at least one document that evidences your capacity to supply: a company profile, fleet inventory, or product catalog.</p>
+
+          <div id="dropZone" class="drop mt-8 p-8 text-center cursor-pointer" tabindex="0" role="button" aria-label="Upload documents">
+            <div class="mx-auto w-14 h-14 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center"><i data-icon="upload" class="w-6 h-6"></i></div>
+            <p class="mt-4 font-semibold text-navy-900">Drag &amp; drop files here, or <span class="text-gold-600 underline underline-offset-2">browse</span></p>
+            <p class="mt-1 text-xs text-slate-500">PDF, DOC, DOCX, XLS, XLSX, JPG or PNG · up to 10 MB each · max 8 files</p>
+            <input id="fileInput" type="file" class="hidden" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
+          </div>
+          <p id="fileErr" class="err hidden" role="alert"></p>
+          <ul id="fileList" class="mt-4 space-y-2"></ul>
+
+          <div class="mt-7 fg">
+            <label class="label" for="capacity">Capacity summary <span class="font-normal text-slate-400">(optional)</span></label>
+            <textarea id="capacity" class="field" rows="4" placeholder="Briefly describe what you can supply: volumes, lead times, export markets, certifications…"></textarea>
+          </div>
+
+          <div class="mt-9 flex flex-col-reverse sm:flex-row justify-between gap-3">
+            <button type="button" class="btn btn-light" data-back="1">Back</button>
+            <button type="submit" class="btn btn-gold">Continue to Compliance <i data-icon="arrow" class="w-4 h-4"></i></button>
+          </div>
+        </form>
+
+        <!-- STEP 3 -->
+        <form id="step3" class="step" novalidate autocomplete="off">
+          <h2 class="font-display text-2xl lg:text-3xl font-semibold text-navy-900">Compliance &amp; Network Access</h2>
+          <div class="mt-5 rounded-xl bg-slate-50 border-l-4 border-gold-500 p-5 text-sm text-slate-700 leading-relaxed">
+            To maintain the integrity of our global supply chain, all suppliers must undergo third-party KYC/AML verification. A one-time Network Access &amp; Due Diligence fee of <strong class="text-navy-900">$150 USD</strong> is required to activate your supplier profile and review your mandate submission.
+          </div>
+
+          <div class="mt-7 rounded-xl border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 flex justify-between gap-4 text-sm">
+              <div><p class="font-semibold text-navy-900">Network Access &amp; Due Diligence</p><p class="text-slate-500 text-xs mt-0.5">Third-party KYC/AML screening · profile activation · submission review</p></div>
+              <p class="font-semibold text-navy-900 whitespace-nowrap">$150.00</p>
+            </div>
+            <div class="px-5 py-4 bg-navy-900 text-white flex justify-between items-center">
+              <p class="text-sm">Total due today <span class="text-slate-400">(one-time)</span></p>
+              <p class="text-xl font-bold text-gold-300">$150.00 USD</p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs text-slate-500 leading-relaxed">For billing, verification, or wire transfer questions, contact
+            <a href="mailto:compliance@milliontrader.com" class="text-navy-700 underline underline-offset-2">compliance@milliontrader.com</a>
+            or
+            <a href="mailto:finance@milliontrader.com" class="text-navy-700 underline underline-offset-2">finance@milliontrader.com</a>.
+          </p>
+
+          <p class="label mt-8">Payment method</p>
+          <div class="grid sm:grid-cols-2 gap-3" role="tablist">
+            <button type="button" class="method on" data-method="card" role="tab" aria-selected="true"><i data-icon="card" class="w-5 h-5 text-gold-600"></i>Credit / Debit Card</button>
+            <button type="button" class="method" data-method="wire" role="tab" aria-selected="false"><i data-icon="bank" class="w-5 h-5 text-gold-600"></i>Wire Transfer</button>
+          </div>
+
+          <!-- Card panel
+               INTEGRATION NOTE: This card form is a front-end preview only. No card data is transmitted or stored.
+               Before going live, replace these inputs with your payment processor's hosted fields
+               (e.g. Stripe Elements / Checkout) so raw card numbers never touch your own server. -->
+          <div id="cardPanel" class="mt-5">
+            <div id="demoNote" class="rounded-lg bg-blue-50 border border-blue-200 text-blue-900 text-xs px-4 py-3 leading-relaxed">
+              <strong>Secure payment gateway:</strong> this prototype uses test mode and no card will be charged. Use test card <span class="font-mono font-semibold">4242 4242 4242 4242</span>, any future expiry and any CVC. In production, hosted payment fields from a PCI-DSS compliant processor will be used.
+            </div>
+            <div class="mt-5 grid sm:grid-cols-2 gap-5">
+              <div class="fg sm:col-span-2">
+                <label class="label" for="ccName">Name on card</label>
+                <input id="ccName" class="field" type="text" autocomplete="off" placeholder="As shown on card">
+              </div>
+              <div class="fg sm:col-span-2">
+                <label class="label" for="ccNumber">Card number</label>
+                <div class="relative">
+                  <input id="ccNumber" class="field !pr-12 font-mono" type="text" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" maxlength="23">
+                  <i data-icon="lock" class="w-4 h-4 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2"></i>
+                </div>
+              </div>
+              <div class="fg">
+                <label class="label" for="ccExp">Expiry (MM / YY)</label>
+                <input id="ccExp" class="field font-mono" type="text" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="7">
+              </div>
+              <div class="fg">
+                <label class="label" for="ccCvc">Security code</label>
+                <input id="ccCvc" class="field font-mono" type="password" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4">
+              </div>
+            </div>
+          </div>
+
+          <!-- Wire panel -->
+          <div id="wirePanel" class="mt-5 hidden">
+            <div class="rounded-xl border border-slate-200 p-5 text-sm text-slate-700 leading-relaxed">
+              <p class="font-semibold text-navy-900">Pay by international wire transfer</p>
+              <ul class="mt-3 space-y-2">
+                <li class="flex gap-2.5"><i data-icon="check" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>A pro-forma invoice with beneficiary bank details will be sent to <strong id="wireEmail" class="text-navy-900">your business email</strong>.</li>
+                <li class="flex gap-2.5"><i data-icon="check" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>Quote your submission reference on the transfer so we can match your payment.</li>
+                <li class="flex gap-2.5"><i data-icon="check" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>Compliance review begins once funds are received (typically 1–3 business days). Sender bank charges are payable by the supplier.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Agreements -->
+          <div class="mt-8 space-y-4">
+            <div>
+              <label class="flex gap-3 text-sm text-slate-700 leading-relaxed cursor-pointer">
+                <input type="checkbox" id="ncndaPortal" class="check" data-ncnda>
+                <span>I have read and agree to the <button type="button" class="font-semibold text-navy-700 underline underline-offset-2 hover:text-gold-600" data-open-ncnda>Non-Circumvention, Non-Disclosure Agreement (NCNDA)</button> on behalf of my company. *</span>
+              </label>
+              <p id="ncndaErr" class="err hidden ml-8" role="alert">You must accept the NCNDA before submitting your profile.</p>
+            </div>
+            <div>
+              <label class="flex gap-3 text-sm text-slate-700 leading-relaxed cursor-pointer">
+                <input type="checkbox" id="feeAck" class="check">
+                <span>I understand the $150 USD fee covers third-party verification and review of my submission, and that payment <strong>does not guarantee</strong> the award of any mandate or contract. *</span>
+              </label>
+              <p id="ackErr" class="err hidden ml-8" role="alert">Please acknowledge the fee terms to continue.</p>
+            </div>
+          </div>
+
+          <div class="mt-9 flex flex-col-reverse sm:flex-row justify-between gap-3">
+            <button type="button" class="btn btn-light" data-back="2">Back</button>
+            <button type="submit" id="payBtn" class="btn btn-gold"></button>
+          </div>
+          <p class="mt-4 text-xs text-slate-500 flex items-center gap-2 sm:justify-end"><i data-icon="lock" class="w-3.5 h-3.5"></i>Card details are never stored in this session.</p>
+        </form>
+
+        <!-- STEP 4 -->
+        <div id="step4" class="step text-center" tabindex="-1">
+          <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-navy-900 flex items-center justify-center shadow-xl"><i data-icon="check" class="w-10 h-10"></i></div>
+          <p class="mt-6 text-xs font-bold tracking-[.2em] uppercase text-gold-600">Submission received</p>
+          <h2 class="font-display text-2xl lg:text-3xl font-semibold text-navy-900 mt-3">Your company profile is now in review.</h2>
+          <p class="mt-4 text-slate-600 max-w-xl mx-auto leading-relaxed">Our compliance team will verify your documentation and contact you via email within 48 hours regarding mandate matching.</p>
+
+          <dl id="confSummary" class="mt-8 text-left max-w-xl mx-auto rounded-xl border border-slate-200 divide-y divide-slate-200 text-sm"></dl>
+          <p id="confNote" class="mt-4 text-xs text-slate-500 max-w-xl mx-auto leading-relaxed"></p>
+
+          <div class="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="#" data-go="mandates" class="btn btn-navy">Browse More Mandates</a>
+            <button type="button" id="newSubmission" class="btn btn-light">Submit Another Profile</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABOUT / LEGAL ============================ -->
+<section data-page="about" class="page">
+  <div class="relative bg-gradient-to-br from-navy-950 to-navy-700 pt-36 pb-16 lg:pt-44 lg:pb-24 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=1920&q=60" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-950/75 to-navy-950"></div>
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+      <span class="eyebrow">About Us &amp; Legal</span>
+      <h1 class="font-display text-white text-4xl lg:text-6xl font-semibold mt-5 max-w-4xl leading-[1.1]">We don't own the assets.<br><span class="gold-text">We own the access.</span></h1>
+      <p class="mt-6 text-slate-300 max-w-2xl text-lg leading-relaxed">Million Trader is a trade facilitator. We sit between international buyers and capable suppliers, creating the trust, structure, and introductions that make cross-border deals possible.</p>
+    </div>
+  </div>
+
+  <!-- Role -->
+  <div class="bg-white py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-start">
+      <div class="reveal">
+        <span class="eyebrow">Our Role</span>
+        <h2 class="font-display text-3xl lg:text-4xl font-semibold text-navy-900 mt-4 leading-tight">A facilitator, not a principal.</h2>
+        <p class="mt-5 text-slate-600 leading-relaxed">We do not buy, hold, or resell goods. We do not operate vessels, fleets, or warehouses. Our role is to originate procurement mandates from buyers, verify suppliers who can fulfil them, and manage the introduction and documentation process through to contract.</p>
+        <p class="mt-4 text-slate-600 leading-relaxed">Because we hold no inventory and take no position in the goods, our interests stay aligned with a successful, compliant transaction for both parties.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5 reveal">
+        <div class="rounded-2xl bg-navy-900 text-white p-7">
+          <p class="text-gold-400 text-xs font-bold tracking-[.18em] uppercase">What we do</p>
+          <ul class="mt-5 space-y-3 text-sm text-slate-200">
+            <li class="flex gap-2.5"><i data-icon="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>Source and structure buyer mandates</li>
+            <li class="flex gap-2.5"><i data-icon="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>Verify suppliers via third-party KYC/AML</li>
+            <li class="flex gap-2.5"><i data-icon="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>Introduce matched counterparties</li>
+            <li class="flex gap-2.5"><i data-icon="check" class="w-4 h-4 text-gold-400 shrink-0 mt-0.5"></i>Coordinate proposals and paperwork</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-7">
+          <p class="text-slate-500 text-xs font-bold tracking-[.18em] uppercase">What we don't do</p>
+          <ul class="mt-5 space-y-3 text-sm text-slate-600">
+            <li class="flex gap-2.5"><i data-icon="x" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>Take title to or possession of goods</li>
+            <li class="flex gap-2.5"><i data-icon="x" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>Hold transaction funds between parties</li>
+            <li class="flex gap-2.5"><i data-icon="x" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>Guarantee the award of any contract</li>
+            <li class="flex gap-2.5"><i data-icon="x" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>Provide legal, tax, or financial advice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NCNDA -->
+  <div class="bg-slate-50 border-y border-slate-200 py-20 lg:py-24">
+    <div class="max-w-4xl mx-auto px-5 lg:px-8">
+      <div class="text-center reveal">
+        <span class="eyebrow">Mandatory Agreement</span>
+        <h2 class="font-display text-3xl lg:text-4xl font-semibold text-navy-900 mt-4">Non-Circumvention, Non-Disclosure Agreement</h2>
+        <p class="mt-4 text-slate-600 max-w-2xl mx-auto">Access is our asset. The NCNDA protects the relationships we introduce and the confidential information both sides share. All suppliers must accept it before submitting a profile.</p>
+      </div>
+      <div class="mt-10 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden reveal">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center gap-3 bg-navy-900 text-white">
+          <i data-icon="doc" class="w-5 h-5 text-gold-400"></i><p class="font-semibold text-sm">NCNDA: Standard Supplier Terms</p>
+        </div>
+        <div class="legal p-6 lg:p-8 max-h-80 overflow-y-auto" data-ncnda-text tabindex="0"></div>
+        <div class="p-6 lg:p-8 border-t border-slate-200 bg-slate-50">
+          <label class="flex gap-3 text-sm text-slate-700 leading-relaxed cursor-pointer">
+            <input type="checkbox" id="ncndaLegal" class="check" data-ncnda>
+            <span><strong class="text-navy-900">I have read and agree to the NCNDA</strong> on behalf of my company, and confirm I am authorised to do so. This acceptance is required before a supplier profile can be submitted.</span>
+          </label>
+          <p id="ncndaLegalErr" class="err hidden ml-8" role="alert">Please tick the box to accept the NCNDA before continuing.</p>
+          <button type="button" id="ncndaContinue" class="btn btn-gold mt-6 w-full sm:w-auto">Accept &amp; Continue to Supplier Portal <i data-icon="arrow" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ / disclosures -->
+  <div class="bg-white py-20 lg:py-24">
+    <div class="max-w-3xl mx-auto px-5 lg:px-8">
+      <div class="text-center reveal">
+        <span class="eyebrow">Fees &amp; Disclosures</span>
+        <h2 class="font-display text-3xl lg:text-4xl font-semibold text-navy-900 mt-4">Straight answers.</h2>
+      </div>
+      <div class="mt-10 divide-y divide-slate-200 border-y border-slate-200 reveal">
+        <details class="group py-5">
+          <summary class="flex justify-between items-center gap-4 font-semibold text-navy-900">Why is there a $150 Network Access &amp; Due Diligence fee?<span class="faq-plus text-gold-600 text-2xl leading-none">+</span></summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">The fee covers third-party KYC/AML screening of your company and the compliance team's review of your documentation. It is charged once per supplier entity, not per mandate.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center gap-4 font-semibold text-navy-900">Does paying the fee guarantee a contract?<span class="faq-plus text-gold-600 text-2xl leading-none">+</span></summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">No. The fee activates your profile and funds verification. Mandates are awarded by the buyer based on capability, price, and terms. We cannot guarantee that any supplier will be selected.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center gap-4 font-semibold text-navy-900">Who is the contracting party?<span class="faq-plus text-gold-600 text-2xl leading-none">+</span></summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">The supply contract is between the buyer and the supplier. Million Trader acts as facilitator and is remunerated under a separate commission or fee agreement disclosed before contract.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center gap-4 font-semibold text-navy-900">How is my information used?<span class="faq-plus text-gold-600 text-2xl leading-none">+</span></summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">Company details and uploaded documents are used only for compliance verification and mandate matching, and are shared with buyers only in connection with a mandate you have requested access to.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex justify-between items-center gap-4 font-semibold text-navy-900">What happens if verification is unsuccessful?<span class="faq-plus text-gold-600 text-2xl leading-none">+</span></summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">You will be told by email whether your profile has been approved, needs more documentation, or cannot be activated. For questions about a specific outcome, contact our desk at <a class="text-navy-700 underline" href="mailto:support@milliontrader.com">support@milliontrader.com</a>.</p>
+        </details>
+      </div>
+
+      <div class="mt-10 rounded-2xl bg-navy-900 text-white p-6 lg:p-8 reveal">
+        <p class="text-gold-300 font-semibold">Legal &amp; Support Contacts</p>
+        <div class="mt-4 grid sm:grid-cols-2 gap-4 text-sm text-slate-200 leading-relaxed">
+          <p>For legal, NCNDA, or corporate governance inquiries, contact
+            <a href="mailto:legal@milliontrader.com" class="text-gold-300 underline underline-offset-2 hover:text-gold-200">legal@milliontrader.com</a>.
+          </p>
+          <p>For portal technical support, contact
+            <a href="mailto:support@milliontrader.com" class="text-gold-300 underline underline-offset-2 hover:text-gold-200">support@milliontrader.com</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section data-page="contact" class="page">
+  <div class="relative bg-gradient-to-br from-navy-950 to-navy-700 pt-36 pb-16 lg:pt-44 lg:pb-20 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=60" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" onerror="this.style.display='none'">
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-950/75 to-navy-950"></div>
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+      <span class="eyebrow">Contact</span>
+      <h1 class="font-display text-white text-4xl lg:text-5xl font-semibold mt-5 leading-tight">Speak with our trade desk</h1>
+      <p class="mt-5 text-slate-300 max-w-2xl leading-relaxed">Whether you're a buyer with a requirement or a supplier with capacity, tell us what you need and we'll route it to the right person.</p>
+    </div>
+  </div>
+
+  <div class="bg-slate-50 py-14 lg:py-20">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-2 space-y-5">
+        <div class="bg-navy-900 text-white rounded-2xl p-7 lg:p-8">
+          <div class="w-12 h-12 rounded-xl bg-white/10 text-gold-400 flex items-center justify-center"><i data-icon="mail" class="w-6 h-6"></i></div>
+          <p class="mt-6 text-xs font-bold tracking-[.18em] uppercase text-gold-400">Email us directly</p>
+          <a href="mailto:info@milliontrader.com" class="mt-2 block text-lg sm:text-xl font-semibold break-all hover:text-gold-300 transition">info@milliontrader.com</a>
+          <p class="mt-4 text-sm text-slate-300 leading-relaxed">We aim to respond to all enquiries within two business days.</p>
+          <a href="mailto:info@milliontrader.com" class="btn btn-gold btn-sm mt-5 w-full"><i data-icon="mail" class="w-4 h-4"></i>Email info@milliontrader.com</a>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-7 text-sm text-slate-600 space-y-4">
+          <p class="font-semibold text-navy-900">Quick links</p>
+          <a href="#" data-go="mandates" class="flex items-center justify-between hover:text-navy-900">Browse active mandates <i data-icon="arrow" class="w-4 h-4 text-gold-600"></i></a>
+          <a href="#" data-go="portal" class="flex items-center justify-between hover:text-navy-900">Register as a supplier <i data-icon="arrow" class="w-4 h-4 text-gold-600"></i></a>
+          <a href="#" data-go="about" class="flex items-center justify-between hover:text-navy-900">Fees, NCNDA &amp; disclosures <i data-icon="arrow" class="w-4 h-4 text-gold-600"></i></a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10">
+        <!-- INTEGRATION NOTE: connect this form to your backend or a form service. As shipped it prepares the enquiry and hands it to the visitor's email app via mailto. -->
+        <form id="contactForm" novalidate>
+          <h2 class="font-display text-2xl font-semibold text-navy-900">Send an enquiry</h2>
+          <div class="mt-7 grid sm:grid-cols-2 gap-5">
+            <div class="fg"><label class="label" for="cName">Name *</label><input id="cName" class="field" type="text" autocomplete="name" placeholder="Full name" required></div>
+            <div class="fg"><label class="label" for="cEmail">Email *</label><input id="cEmail" class="field" type="email" autocomplete="email" placeholder="name@company.com" required></div>
+            <div class="fg sm:col-span-2"><label class="label" for="cSubject">Subject *</label><input id="cSubject" class="field" type="text" placeholder="What is your enquiry about?" required></div>
+            <div class="fg sm:col-span-2"><label class="label" for="cMsg">Message *</label><textarea id="cMsg" class="field" rows="6" required placeholder="Tell us about your requirement, capacity, or question…"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-gold mt-8 w-full sm:w-auto">Send Enquiry <i data-icon="arrow" class="w-4 h-4"></i></button>
+        </form>
+        <div id="contactDone" class="hidden text-center py-8" tabindex="-1">
+          <div class="mx-auto w-16 h-16 rounded-full bg-gradient-to-br from-gold-300 to-gold-600 text-navy-900 flex items-center justify-center"><i data-icon="check" class="w-8 h-8"></i></div>
+          <h2 class="font-display text-2xl font-semibold text-navy-900 mt-6">Your enquiry is ready to send.</h2>
+          <p class="mt-3 text-slate-600 text-sm max-w-md mx-auto">Thank you, <span id="contactWho"></span>. Click below to send it from your email app. It will be addressed to info@milliontrader.com with your details filled in.</p>
+          <a id="mailtoLink" href="mailto:info@milliontrader.com" class="btn btn-navy mt-7"><i data-icon="mail" class="w-4 h-4"></i>Send via Email App</a>
+          <p class="mt-4 text-xs text-slate-500">Or write to us at <a class="underline" href="mailto:info@milliontrader.com">info@milliontrader.com</a></p>
+          <button type="button" id="contactReset" class="mt-6 text-sm font-semibold text-navy-700 underline underline-offset-2">Write another message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="bg-navy-950 text-slate-400 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div class="lg:col-span-2 max-w-md">
+      <p class="font-display text-white text-xl font-semibold">Million Trader</p>
+      <p class="text-[10px] tracking-[.24em] uppercase text-gold-400 mt-1">Global Trade Brokerage</p>
+      <p class="mt-5 text-sm leading-relaxed">Connecting global supply with international demand through verified, NCNDA-protected trade facilitation.</p>
+    </div>
+    <div>
+      <p class="text-white font-semibold text-sm">Navigate</p>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a href="#" data-go="home" class="hover:text-gold-300">Home</a></li>
+        <li><a href="#" data-go="mandates" class="hover:text-gold-300">Active Mandates</a></li>
+        <li><a href="#" data-go="portal" class="hover:text-gold-300">Supplier Portal</a></li>
+        <li><a href="#" data-go="about" class="hover:text-gold-300">About &amp; Legal</a></li>
+        <li><a href="#" data-go="contact" class="hover:text-gold-300">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-white font-semibold text-sm">Global Headquarters</p>
+      <div class="mt-4 space-y-4 text-sm">
+        <div>
+          <p class="font-semibold text-slate-300">General Inquiries</p>
+          <a href="mailto:info@milliontrader.com" class="mt-1 block text-gold-300 hover:text-gold-200 break-all">info@milliontrader.com</a>
+        </div>
+        <div>
+          <p class="font-semibold text-slate-300">Broker &amp; Partner Relations</p>
+          <a href="mailto:brokers@milliontrader.com" class="mt-1 block text-gold-300 hover:text-gold-200 break-all">brokers@milliontrader.com</a>
+        </div>
+      </div>
+      <a href="#" data-go="portal" class="btn btn-gold btn-sm mt-6">Enter Secure Portal</a>
+    </div>
+  </div>
+  <div class="border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-6 text-xs leading-relaxed space-y-2">
+      <p>Million Trader acts solely as a trade facilitator and intermediary. We do not take title to goods and are not a party to supply contracts unless expressly stated in writing. Contract values shown are estimates. Payment of the Network Access &amp; Due Diligence fee does not guarantee the award of any mandate or contract.</p>
+      <p>© <span id="year"></span> Million Trader. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ NCNDA MODAL ============================ -->
+<div id="ncndaModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ncndaTitle">
+  <div class="absolute inset-0 bg-navy-950/80 backdrop-blur-sm" data-close-ncnda></div>
+  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+    <div class="px-6 py-4 bg-navy-900 text-white flex items-center justify-between">
+      <p id="ncndaTitle" class="font-semibold">Non-Circumvention, Non-Disclosure Agreement</p>
+      <button type="button" class="w-9 h-9 rounded-lg hover:bg-white/10 flex items-center justify-center" aria-label="Close" data-close-ncnda><i data-icon="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="legal p-6 overflow-y-auto" data-ncnda-text tabindex="0"></div>
+    <div class="p-5 border-t border-slate-200 bg-slate-50 flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
+      <button type="button" class="btn btn-light btn-sm" data-close-ncnda>Close</button>
+      <button type="button" class="btn btn-gold btn-sm" id="ncndaAgree">I Agree to the NCNDA</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $  = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- Icons ---------- */
+  const ICONS = {
+    search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>',
+    shield:'<path d="M12 3l7 3v5c0 4.500-3 8.300-7 10-4-1.700-7-5.500-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/>',
+    doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    upload:'<path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+    card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    bank:'<path d="M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18"/>',
+    check:'<path d="m5 12 5 5 9-10"/>',
+    x:'<path d="M6 6l12 12M18 6 6 18"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    network:'<circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="12" cy="18" r="2.500"/><path d="M7 8.300l4 7.400M17 8.300l-4 7.400M8.500 6h7"/>'
+  };
+  const icon = (n, cls='w-5 h-5') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+  $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, el.className); });
+
+  /* ---------- Data ----------
+     SAMPLE DATA: replace with your live mandates (or load from your CMS / API). */
+  const MANDATES = [
+    { id:'MT-2401', from:'Fiji', to:'Nauru', item:'10 Heavy-Duty Trucks', cat:'Vehicles & Fleet', value:'$1.2M – $1.5M', terms:'CIF Nauru', delivery:'90 days from award',
+      summary:'Buyer requires ten 6×4 heavy-duty tipper and haulage trucks for civil works, including spares package and operator training.' },
+    { id:'MT-2402', from:'Australia', to:'Papua New Guinea', item:'6 Hydraulic Excavators (20–30T)', cat:'Heavy Equipment', value:'$1.1M – $1.3M', terms:'CFR Lae', delivery:'75 days from award',
+      summary:'New or low-hour excavators for a road rehabilitation programme. OEM warranty and in-country service support preferred.' },
+    { id:'MT-2403', from:'UAE', to:'Kenya', item:'5,000 MT Bitumen 60/70', cat:'Commodities', value:'$2.4M – $2.7M', terms:'CIF Mombasa', delivery:'Monthly shipments',
+      summary:'Penetration-grade bitumen in new steel drums for a county road contractor. SGS inspection at load port required.' },
+    { id:'MT-2404', from:'Türkiye', to:'Ghana', item:'12,000 MT Steel Rebar', cat:'Construction Materials', value:'$7.5M – $8.1M', terms:'CFR Tema', delivery:'2 shipments / 120 days',
+      summary:'Deformed reinforcing bar, B500B grade, 10–32 mm, for a commercial development consortium. Mill test certificates required.' },
+    { id:'MT-2405', from:'India', to:'Tanzania', item:'25,000 MT Parboiled Rice', cat:'Commodities', value:'$10.5M – $11.4M', terms:'CIF Dar es Salaam', delivery:'Split shipments / 6 months',
+      summary:'Long-grain parboiled rice, 5% broken, in 50 kg PP bags for a national food distributor. Phytosanitary certification required.' },
+    { id:'MT-2406', from:'China', to:'Solomon Islands', item:'2 MW Solar Hybrid System with Storage', cat:'Energy', value:'$3.2M – $3.6M', terms:'DAP Honiara', delivery:'150 days from award',
+      summary:'Turnkey supply of PV modules, inverters and 4 MWh battery storage for a provincial utility mini-grid upgrade.' },
+    { id:'MT-2407', from:'New Zealand', to:'Vanuatu', item:'40 Prefabricated Housing Units', cat:'Construction Materials', value:'$1.9M – $2.2M', terms:'CIF Port Vila', delivery:'120 days from award',
+      summary:'Cyclone-rated modular two-bedroom units for a staff accommodation project. Flat-pack delivery with assembly supervision.' },
+    { id:'MT-2408', from:'Singapore', to:'Tuvalu', item:'12-Month Reefer Freight Contract', cat:'Logistics Services', value:'$600K – $680K', terms:'Service contract', delivery:'Monthly sailings',
+      summary:'Refrigerated container freight for chilled and frozen food imports. Carrier or NVOCC with regular Pacific island rotation.' },
+    { id:'MT-2409', from:'South Africa', to:'Mozambique', item:'8 Water Tanker Trucks (18,000 L)', cat:'Vehicles & Fleet', value:'$900K – $1.0M', terms:'DAP Maputo', delivery:'60 days from award',
+      summary:'Potable-water tanker trucks for a municipal services operator. Right-hand drive, with pump and spray bar configuration.' }
+  ];
+  const COUNTRIES = ['Australia','Bangladesh','Belgium','Brazil','Canada','Chile','China','Colombia','Denmark','Egypt','Ethiopia','Fiji','France','Germany','Ghana','Greece','Hong Kong SAR','India','Indonesia','Ireland','Italy','Japan','Kenya','Kiribati','Malaysia','Mexico','Morocco','Mozambique','Nauru','Netherlands','New Zealand','Nigeria','Norway','Oman','Pakistan','Papua New Guinea','Philippines','Poland','Portugal','Qatar','Samoa','Saudi Arabia','Singapore','Solomon Islands','South Africa','South Korea','Spain','Sri Lanka','Sweden','Switzerland','Tanzania','Thailand','Tonga','Türkiye','Tuvalu','Uganda','United Arab Emirates','United Kingdom','United States','Vanuatu','Vietnam','Zambia','Other'];
+  const STEPS = ['Company Details','Capacity Verification','Compliance & Network Access','Confirmation'];
+  const PAGES = ['home','mandates','portal','about','contact'];
+  const FEE = '$150.00 USD';
+
+  /* NCNDA summary terms: have these reviewed by your legal counsel before going live. */
+  const NCNDA_HTML = `
+    <h4>1. Parties &amp; Purpose</h4>
+    <p>This Non-Circumvention, Non-Disclosure Agreement (the "Agreement") is entered into between Million Trader (the "Facilitator") and the company registering through the Supplier Portal (the "Supplier"). It governs all mandates, introductions and information exchanged in connection with the Facilitator's network.</p>
+    <h4>2. Non-Circumvention</h4>
+    <p>The Supplier shall not, directly or indirectly, contact, solicit, negotiate or contract with any buyer, mandate holder, agent or other party introduced by the Facilitator in relation to an introduced mandate without the Facilitator's prior written consent, nor attempt to bypass, avoid or exclude the Facilitator from any resulting transaction, renewal or extension.</p>
+    <h4>3. Non-Disclosure</h4>
+    <p>Each party shall keep confidential all non-public information received from the other, including buyer identities, pricing, specifications, contract terms and supplier documentation, and shall use it solely to evaluate and perform mandates introduced through the network.</p>
+    <h4>4. Permitted Disclosure</h4>
+    <p>Confidential information may be disclosed to employees, professional advisers, financiers and verification providers who need to know it and are bound by equivalent confidentiality duties, or where disclosure is required by law or a competent authority.</p>
+    <h4>5. Term</h4>
+    <p>This Agreement applies for two (2) years from the date of acceptance. Obligations relating to a specific introduction continue for the duration of any transaction arising from it, including renewals and roll-overs.</p>
+    <h4>6. Facilitator Role &amp; Remuneration</h4>
+    <p>The Facilitator acts as an intermediary only and does not take title to goods. Any commission or fee payable to the Facilitator on a concluded transaction will be set out in a separate written agreement before contract signature.</p>
+    <h4>7. Remedies</h4>
+    <p>In the event of circumvention, the Facilitator shall be entitled to compensation equal to the commission or fee it would have earned on the circumvented transaction, in addition to any other remedy available at law.</p>
+    <h4>8. General</h4>
+    <p>Nothing in this Agreement creates a partnership, joint venture or agency between the parties. Electronic acceptance through the Supplier Portal constitutes a binding signature by an authorised representative of the Supplier. Governing law and dispute resolution are as specified in the mandate documentation issued to the Supplier.</p>`;
+  $$('[data-ncnda-text]').forEach(el => el.innerHTML = NCNDA_HTML);
+
+  /* ---------- State ---------- */
+  const state = { step:1, mandate:'', files:[], method:'card', cat:'All', q:'' };
+
+  /* ---------- Routing ---------- */
+  const header = $('#siteHeader'), menu = $('#mobileMenu'), menuBtn = $('#menuBtn');
+  function closeMenu(){ menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); $('#menuIcon').setAttribute('d','M4 7h16M4 12h16M4 17h16'); onScroll(); }
+  function go(page){
+    if(!PAGES.includes(page)) page = 'home';
+    $$('.page').forEach(p => p.classList.toggle('active', p.dataset.page === page));
+    $$('[data-nav]').forEach(a => { const on = a.dataset.go === page; a.classList.toggle('active', on); on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'); });
+    closeMenu();
+    window.scrollTo(0,0);
+  }
+  function onScroll(){ header.classList.toggle('solid', window.scrollY > 24 || !menu.classList.contains('hidden')); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  menuBtn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    $('#menuIcon').setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16');
+    onScroll();
+  });
+
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]');
+    if(g){ e.preventDefault(); go(g.dataset.go); return; }
+    const r = e.target.closest('[data-request]');
+    if(r){ e.preventDefault(); requestAccess(r.dataset.request); return; }
+    if(e.target.closest('[data-open-ncnda]')){ e.preventDefault(); openNcnda(); return; }
+    if(e.target.closest('[data-close-ncnda]')){ closeNcnda(); return; }
+    const b = e.target.closest('[data-back]');
+    if(b){ setStep(+b.dataset.back); }
+  });
+
+  /* ---------- Mandates ---------- */
+  const title = m => `${m.from} to ${m.to}: ${m.item}`;
+  function mandateCard(m, i=0){
+    return `<article class="card-in bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-gold-400 transition duration-300 flex flex-col" style="animation-delay:${i*50}ms">
+      <div class="p-6 flex-1">
+        <div class="flex items-center justify-between gap-3"><span class="tag">${esc(m.cat)}</span><span class="text-xs font-mono text-slate-400">${esc(m.id)}</span></div>
+        <h3 class="mt-4 text-lg font-semibold text-navy-900 leading-snug">${esc(title(m))}</h3>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed">${esc(m.summary)}</p>
+        <dl class="mt-5 grid grid-cols-2 gap-3 text-xs">
+          <div><dt class="text-slate-400 uppercase tracking-wider font-semibold">Terms</dt><dd class="mt-0.5 text-slate-700 font-medium">${esc(m.terms)}</dd></div>
+          <div><dt class="text-slate-400 uppercase tracking-wider font-semibold">Delivery</dt><dd class="mt-0.5 text-slate-700 font-medium">${esc(m.delivery)}</dd></div>
+        </dl>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex items-center justify-between gap-3">
+        <div><p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Est. contract value</p><p class="text-lg font-bold text-navy-900">${esc(m.value)}</p></div>
+        <button type="button" class="btn btn-gold btn-sm" data-request="${esc(m.id)}" aria-label="Request access to ${esc(title(m))}">Request Access</button>
+      </div>
+    </article>`;
+  }
+  function renderMandates(){
+    const q = state.q.trim().toLowerCase();
+    const list = MANDATES.filter(m => (state.cat === 'All' || m.cat === state.cat) && (!q || (title(m)+' '+m.summary+' '+m.cat+' '+m.id).toLowerCase().includes(q)));
+    $('#mandateGrid').innerHTML = list.map(mandateCard).join('');
+    $('#mandateEmpty').classList.toggle('hidden', list.length > 0);
+    $('#mandateCount').textContent = `Showing ${list.length} of ${MANDATES.length} open mandates`;
+  }
+  function renderChips(){
+    const cats = ['All', ...new Set(MANDATES.map(m => m.cat))];
+    $('#filterChips').innerHTML = cats.map(c => `<button type="button" class="chip ${c===state.cat?'on':''}" data-cat="${esc(c)}" aria-pressed="${c===state.cat}">${esc(c)}</button>`).join('');
+  }
+  $('#filterChips').addEventListener('click', e => { const c = e.target.closest('[data-cat]'); if(!c) return; state.cat = c.dataset.cat; renderChips(); renderMandates(); });
+  $('#mandateSearch').addEventListener('input', e => { state.q = e.target.value; renderMandates(); });
+  $('#clearFilters').addEventListener('click', () => { state.cat='All'; state.q=''; $('#mandateSearch').value=''; renderChips(); renderMandates(); });
+
+  $('#featuredGrid').innerHTML = MANDATES.slice(0,3).map(mandateCard).join('');
+  $('#heroBoard').innerHTML = MANDATES.slice(0,3).map(m => `
+    <button type="button" data-request="${esc(m.id)}" class="w-full text-left rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold-400/60 transition p-4 flex items-center justify-between gap-4">
+      <span class="min-w-0"><span class="flex items-center gap-2 text-xs text-gold-300 font-semibold">${esc(m.from)} ${icon('arrow','w-3 h-3')} ${esc(m.to)}</span>
+      <span class="block text-white text-sm font-medium mt-1 truncate">${esc(m.item)}</span></span>
+      <span class="text-right shrink-0"><span class="block text-[10px] uppercase tracking-wider text-slate-400">Est. value</span><span class="block text-sm font-semibold text-white">${esc(m.value)}</span></span>
+    </button>`).join('');
+
+  /* ---------- Portal: setup ---------- */
+  $('#country').insertAdjacentHTML('beforeend', COUNTRIES.map(c => `<option>${esc(c)}</option>`).join(''));
+  $('#mandateSelect').insertAdjacentHTML('beforeend', MANDATES.map(m => `<option value="${esc(m.id)}">${esc(m.id)} · ${esc(title(m))}</option>`).join(''));
+
+  function updateSelectedMandate(){
+    const m = MANDATES.find(x => x.id === state.mandate);
+    $('#selectedMandate').classList.toggle('hidden', !m);
+    if(m){ $('#selMandateTitle').textContent = title(m); $('#selMandateMeta').textContent = `${m.id} · Est. ${m.value}`; }
+  }
+  $('#mandateSelect').addEventListener('change', e => { state.mandate = e.target.value; updateSelectedMandate(); });
+
+  function requestAccess(id){
+    if(state.step === 4) resetPortal();
+    state.mandate = id; $('#mandateSelect').value = id; updateSelectedMandate();
+    go('portal');
+  }
+
+  function renderStepper(){
+    const done4 = state.step === 4;
+    $('#stepper').innerHTML = STEPS.map((t,i) => {
+      const n = i+1, done = n < state.step || done4, cur = n === state.step && !done4;
+      const circle = done ? 'bg-gold-500 border-gold-500 text-navy-900' : cur ? 'bg-navy-900 border-navy-900 text-gold-300' : 'bg-white border-slate-300 text-slate-400';
+      return `<li class="flex lg:items-start items-center gap-3 lg:pb-6 last:lg:pb-0 relative" ${cur?'aria-current="step"':''}>
+        ${n<4?`<span class="hidden lg:block absolute left-[15px] top-8 bottom-0 w-px ${done?'bg-gold-500':'bg-slate-200'}"></span>`:''}
+        <span class="relative w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold shrink-0 transition ${circle}">${done?icon('check','w-4 h-4'):n}</span>
+        <span class="hidden lg:block pt-1 text-sm ${cur?'font-semibold text-navy-900':done?'text-slate-700':'text-slate-400'}">${esc(t)}</span>
+      </li>`;
+    }).join('');
+    $('#stepLabel').textContent = `Step ${state.step} of 4: ${STEPS[state.step-1]}`;
+    $('#stepBar').style.width = (state.step/4*100) + '%';
+  }
+  function setStep(n, scroll=true){
+    state.step = n;
+    $$('.step').forEach(s => s.classList.toggle('active', s.id === 'step'+n));
+    renderStepper();
+    if(n === 3){ $('#wireEmail').textContent = $('#email').value.trim() || 'your business email'; updatePayBtn(); }
+    if(scroll) $('#portalTop').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  /* ---------- Validation helpers ---------- */
+  function setErr(el, msg){
+    const wrap = el.closest('.fg'); if(!wrap) return;
+    let p = wrap.querySelector('.err');
+    if(msg){
+      el.classList.add('invalid'); el.setAttribute('aria-invalid','true');
+      if(!p){ p = document.createElement('p'); p.className = 'err'; p.setAttribute('role','alert'); wrap.appendChild(p); }
+      p.textContent = msg;
+    } else { el.classList.remove('invalid'); el.removeAttribute('aria-invalid'); if(p) p.remove(); }
+  }
+  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  function validateRequired(form){
+    let first = null;
+    $$('[required]', form).forEach(el => {
+      const v = el.value.trim(); let msg = '';
+      if(!v) msg = 'This field is required.';
+      else if(el.type === 'email' && !isEmail(v)) msg = 'Enter a valid email address.';
+      setErr(el, msg);
+      if(msg && !first) first = el;
+    });
+    if(first) first.focus();
+    return !first;
+  }
+  document.addEventListener('input', e => { if(e.target.classList && e.target.classList.contains('invalid')) setErr(e.target, ''); });
+
+  /* ---------- Step 1 ---------- */
+  $('#step1').addEventListener('submit', e => { e.preventDefault(); if(validateRequired(e.target)) setStep(2); });
+
+  /* ---------- Step 2: uploads (files stay in the browser until you connect a backend) ---------- */
+  const dropZone = $('#dropZone'), fileInput = $('#fileInput'), fileErr = $('#fileErr');
+  const OK_EXT = ['pdf','doc','docx','xls','xlsx','jpg','jpeg','png'];
+  const fmtSize = b => b < 1048576 ? Math.max(1, Math.round(b/1024)) + ' KB' : (b/1048576).toFixed(1) + ' MB';
+  function showFileErr(msg){ fileErr.textContent = msg; fileErr.classList.toggle('hidden', !msg); }
+  function addFiles(list){
+    let msg = '';
+    Array.from(list).forEach(f => {
+      const ext = f.name.split('.').pop().toLowerCase();
+      if(!OK_EXT.includes(ext)){ msg = `"${f.name}" is not a supported file type.`; return; }
+      if(f.size > 10*1048576){ msg = `"${f.name}" exceeds the 10 MB limit.`; return; }
+      if(state.files.length >= 8){ msg = 'You can upload a maximum of 8 files.'; return; }
+      if(state.files.some(x => x.name === f.name && x.size === f.size)) return;
+      state.files.push(f);
+    });
+    showFileErr(msg); renderFiles();
+  }
+  function renderFiles(){
+    $('#fileList').innerHTML = state.files.map((f,i) => `
+      <li class="card-in flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm">
+        <span class="w-9 h-9 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">${icon('doc','w-4 h-4')}</span>
+        <span class="min-w-0 flex-1"><span class="block font-medium text-navy-900 truncate">${esc(f.name)}</span><span class="block text-xs text-slate-500">${fmtSize(f.size)}</span></span>
+        <button type="button" class="w-8 h-8 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center" data-rm="${i}" aria-label="Remove ${esc(f.name)}">${icon('x','w-4 h-4')}</button>
+      </li>`).join('');
+  }
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
+  ['dragenter','dragover'].forEach(t => dropZone.addEventListener(t, e => { e.preventDefault(); dropZone.classList.add('over'); }));
+  ['dragleave','drop'].forEach(t => dropZone.addEventListener(t, e => { e.preventDefault(); dropZone.classList.remove('over'); }));
+  dropZone.addEventListener('drop', e => { if(e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+  $('#fileList').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if(!b) return; state.files.splice(+b.dataset.rm,1); renderFiles(); });
+  $('#step2').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!state.files.length){ showFileErr('Please upload at least one supporting document to continue.'); dropZone.focus(); return; }
+    showFileErr(''); setStep(3);
+  });
+
+  /* ---------- Step 3: payment ---------- */
+  const payBtn = $('#payBtn');
+  function updatePayBtn(){
+    payBtn.innerHTML = state.method === 'card'
+      ? `${icon('lock','w-4 h-4')} Pay $150 &amp; Submit Profile`
+      : `${icon('bank','w-4 h-4')} Submit &amp; Request Wire Instructions`;
+  }
+  $$('.method').forEach(b => b.addEventListener('click', () => {
+    state.method = b.dataset.method;
+    $$('.method').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+    $('#cardPanel').classList.toggle('hidden', state.method !== 'card');
+    $('#wirePanel').classList.toggle('hidden', state.method !== 'wire');
+    updatePayBtn();
+  }));
+
+  const ccNumber = $('#ccNumber'), ccExp = $('#ccExp'), ccCvc = $('#ccCvc'), ccName = $('#ccName');
+  ccNumber.addEventListener('input', () => { ccNumber.value = ccNumber.value.replace(/\D/g,'').slice(0,19).replace(/(.{4})/g,'$1 ').trim(); });
+  ccExp.addEventListener('input', e => {
+    let d = ccExp.value.replace(/\D/g,'').slice(0,4);
+    if(d.length === 1 && +d > 1) d = '0' + d;
+    ccExp.value = d.length > 2 || (d.length === 2 && e.inputType !== 'deleteContentBackward') ? d.slice(0,2) + ' / ' + d.slice(2) : d;
+  });
+  ccCvc.addEventListener('input', () => { ccCvc.value = ccCvc.value.replace(/\D/g,'').slice(0,4); });
+  function luhn(num){
+    let sum = 0, alt = false;
+    for(let i = num.length - 1; i >= 0; i--){ let n = +num[i]; if(alt){ n *= 2; if(n > 9) n -= 9; } sum += n; alt = !alt; }
+    return num.length >= 13 && sum % 10 === 0;
+  }
+  function validateCard(){
+    let first = null; const flag = (el,msg) => { setErr(el,msg); if(msg && !first) first = el; };
+    flag(ccName, ccName.value.trim().length < 2 ? 'Enter the name on the card.' : '');
+    const num = ccNumber.value.replace(/\D/g,'');
+    flag(ccNumber, !luhn(num) ? 'Enter a valid card number.' : '');
+    const m = ccExp.value.match(/^(\d{2})\s*\/\s*(\d{2})$/); let expMsg = 'Enter expiry as MM / YY.';
+    if(m){ const mm = +m[1], yy = 2000 + +m[2], now = new Date();
+      expMsg = (mm < 1 || mm > 12) ? 'Enter a valid month.' : (yy < now.getFullYear() || (yy === now.getFullYear() && mm < now.getMonth()+1)) ? 'This card has expired.' : ''; }
+    flag(ccExp, expMsg);
+    flag(ccCvc, !/^\d{3,4}$/.test(ccCvc.value) ? 'Enter the 3 or 4 digit code.' : '');
+    if(first) first.focus();
+    return !first;
+  }
+
+  /* NCNDA sync (About/Legal page checkbox <-> portal checkbox) */
+  function setNcnda(v){ $$('[data-ncnda]').forEach(c => c.checked = v); if(v){ $('#ncndaErr').classList.add('hidden'); $('#ncndaLegalErr').classList.add('hidden'); } }
+  $$('[data-ncnda]').forEach(c => c.addEventListener('change', () => setNcnda(c.checked)));
+  $('#feeAck').addEventListener('change', e => { if(e.target.checked) $('#ackErr').classList.add('hidden'); });
+  $('#ncndaContinue').addEventListener('click', () => {
+    if(!$('#ncndaLegal').checked){ $('#ncndaLegalErr').classList.remove('hidden'); $('#ncndaLegal').focus(); return; }
+    if(state.step === 4) resetPortal();
+    go('portal');
+  });
+
+  $('#step3').addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    if(state.method === 'card') ok = validateCard();
+    const nc = $('#ncndaPortal').checked, ack = $('#feeAck').checked;
+    $('#ncndaErr').classList.toggle('hidden', nc);
+    $('#ackErr').classList.toggle('hidden', ack);
+    if(ok && !nc) $('#ncndaPortal').focus(); else if(ok && !ack) $('#feeAck').focus();
+    if(!ok || !nc || !ack) return;
+
+    const last4 = ccNumber.value.replace(/\D/g,'').slice(-4);
+    payBtn.disabled = true;
+    payBtn.innerHTML = `<span class="spinner"></span> ${state.method === 'card' ? 'Processing securely…' : 'Submitting…'}`;
+    /* INTEGRATION NOTE: replace this timeout with your payment processor call and your profile-submission API request. */
+    setTimeout(() => {
+      [ccName, ccNumber, ccExp, ccCvc].forEach(i => i.value = '');   // never retain card data
+      payBtn.disabled = false; updatePayBtn();
+      finish(last4);
+    }, 1600);
+  });
+
+  function finish(last4){
+    const ref = 'MT-SUP-' + Math.random().toString(36).slice(2,8).toUpperCase();
+    const m = MANDATES.find(x => x.id === state.mandate);
+    const email = $('#email').value.trim();
+    const rows = [
+      ['Submission reference', `<span class="font-mono font-semibold text-navy-900">${ref}</span>`],
+      ['Company', esc($('#companyName').value.trim())],
+      ['Country · Reg. no.', esc($('#country').value) + ' · ' + esc($('#regNumber').value.trim())],
+      ['Mandate', m ? esc(title(m)) : 'General supplier registration'],
+      ['Documents uploaded', state.files.length + (state.files.length === 1 ? ' file' : ' files')],
+      ['NCNDA', 'Accepted'],
+      ['Due diligence fee', state.method === 'card' ? `${FEE} · Card ending ${esc(last4)} (test mode)` : `${FEE} · Awaiting wire transfer`]
+    ];
+    $('#confSummary').innerHTML = rows.map(r => `<div class="px-5 py-3 flex justify-between gap-6"><dt class="text-slate-500 shrink-0">${r[0]}</dt><dd class="text-right text-navy-900 font-medium break-words min-w-0">${r[1]}</dd></div>`).join('');
+    const receipt = 'Your company profile is now in review. Our compliance team will verify your documentation and contact you via email within 48 hours regarding mandate matching. A copy of this receipt has been sent from no-reply@milliontrader.com.';
+    const extra = state.method === 'wire'
+      ? ` Wire instructions will be sent to ${email}. Your 48-hour review window begins once funds are received.`
+      : ` Updates will be sent to ${email}. Please quote your submission reference in any correspondence.`;
+    $('#confNote').textContent = receipt + extra;
+    setStep(4);
+    $('#step4').focus({preventScroll:true});
+  }
+
+  function resetPortal(){
+    ['step1','step2','step3'].forEach(id => $('#'+id).reset());
+    $$('.invalid').forEach(el => setErr(el,''));
+    state.files = []; renderFiles(); showFileErr('');
+    state.mandate = ''; updateSelectedMandate();
+    state.method = 'card';
+    $$('.method').forEach(x => { const on = x.dataset.method === 'card'; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+    $('#cardPanel').classList.remove('hidden'); $('#wirePanel').classList.add('hidden');
+    $('#ncndaErr').classList.add('hidden'); $('#ackErr').classList.add('hidden');
+    setNcnda(false);
+    setStep(1, false);
+  }
+  $('#newSubmission').addEventListener('click', () => { resetPortal(); $('#portalTop').scrollIntoView({behavior:'smooth'}); });
+
+  /* ---------- NCNDA modal ---------- */
+  const modal = $('#ncndaModal'); let lastFocus = null;
+  function openNcnda(){ lastFocus = document.activeElement; modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; $('#ncndaAgree').focus(); }
+  function closeNcnda(){ modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; if(lastFocus) lastFocus.focus(); }
+  $('#ncndaAgree').addEventListener('click', () => { setNcnda(true); closeNcnda(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && !modal.classList.contains('hidden')) closeNcnda(); });
+
+  /* ---------- Contact ---------- */
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!validateRequired(e.target)) return;
+    const name = $('#cName').value.trim(), email = $('#cEmail').value.trim(), subject = $('#cSubject').value.trim(), msg = $('#cMsg').value.trim();
+    const mailSubject = `Enquiry: ${subject}`;
+    const body = `${msg}\n\n---\nName: ${name}\nEmail: ${email}`;
+    $('#mailtoLink').href = `mailto:info@milliontrader.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
+    $('#contactWho').textContent = name.split(' ')[0];
+    e.target.classList.add('hidden'); $('#contactDone').classList.remove('hidden'); $('#contactDone').focus({preventScroll:true});
+  });
+  $('#contactReset').addEventListener('click', () => { const f = $('#contactForm'); f.reset(); f.classList.remove('hidden'); $('#contactDone').classList.add('hidden'); });
+
+  /* ---------- Scroll reveal ---------- */
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold:.12});
+    $$('.reveal').forEach(el => io.observe(el));
+  } else { $$('.reveal').forEach(el => el.classList.add('in')); }
+
+  /* ---------- Init ---------- */
+  $('#year').textContent = new Date().getFullYear();
+  renderChips(); renderMandates(); renderStepper(); updatePayBtn(); onScroll();
+  $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.go === 'home'));
+})();
+</script>
+</body>
+</html>
